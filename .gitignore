@@ -4,3 +4,6 @@ __pycache__/
 .freebuff/
 lock-preview.png
 site-preview.png
+bouquet.py
+tulips.py
+requirements.txt
