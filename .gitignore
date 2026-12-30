@@ -1,0 +1,6 @@
+__pycache__/
+.vercel/
+.cloud-attachments/
+.freebuff/
+lock-preview.png
+site-preview.png
