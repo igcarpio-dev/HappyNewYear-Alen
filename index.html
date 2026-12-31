@@ -58,6 +58,8 @@
       </div>
       <figcaption>Fifteen tulips, all for you.</figcaption>
     </figure>
+
+    <audio id="music" src="last-night-on-earth.mp3" loop preload="auto" aria-hidden="true"></audio>
   </main>
 
   <script>
@@ -71,6 +73,7 @@
       const error = document.getElementById('gate-error');
       const button = form.querySelector('button');
       const video = gift.querySelector('video');
+      const music = document.getElementById('music');
 
       async function digest(value) {
         const bytes = new TextEncoder().encode(value);
@@ -84,6 +87,19 @@
         video.currentTime = 0;
         const played = video.play();
         if (played && played.catch) played.catch(() => {});
+      }
+
+      function startMusic() {
+        try {
+          music.currentTime = 0;
+          const played = music.play();
+          if (played && played.catch) played.catch(() => {});
+        } catch (err) {}
+      }
+
+      function stopMusic() {
+        music.pause();
+        try { music.currentTime = 0; } catch (err) {}
       }
 
       function reject(message) {
@@ -109,6 +125,7 @@
         }
         button.disabled = true;
         button.textContent = 'Opening…';
+        startMusic();
         let correct = false;
         try {
           correct = (await digest(code)) === PASS_HASH;
@@ -121,7 +138,9 @@
           error.textContent = '';
           try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
           showGift();
+          if (music.paused) startMusic();
         } else {
+          stopMusic();
           input.value = '';
           reject('That is not the right code. Try again.');
         }
@@ -131,6 +150,7 @@
       try { alreadyOpen = sessionStorage.getItem(KEY) === '1'; } catch (err) {}
       if (alreadyOpen) {
         showGift();
+        startMusic();
       } else if (window.matchMedia('(pointer: fine)').matches) {
         input.focus({ preventScroll: true });
       }
